@@ -4555,3 +4555,54 @@ html body :is(input#title, input#topic-title, input, textarea, [contenteditable]
   -webkit-text-fill-color: var(--duck-selection-fg, #000) !important;
   text-shadow: none !important;
 }
+
+/* DuckPond V14.2 — forum posts, comments and ratings: matched dark surfaces.
+   Keeps the light single-line fields and all existing animation assets. */
+:root, html body {
+  --post-bg: var(--at-bg2);
+  --post-head-bg: var(--at-bg2);
+  --post-head-fg: var(--at-text2);
+  --post-content-bg: var(--at-bg2);
+  --post-content-fg: var(--at-text);
+  --comment-bg: var(--at-bg2);
+  --comment-head-bg: var(--at-bg2);
+  --comment-content-bg: var(--at-bg2);
+  --bbcode-rendered-canvas-subtle: var(--at-bg3);
+}
+html body article:is(.post, .comment, .rating),
+html body :is(.post__header, .comment__header, .rating__header, .post__content, .comment__content),
+html body article.post > .post__content.bbcode-rendered,
+html body article:is(.comment, .rating) > .comment__content.bbcode-rendered {
+  background-color: var(--at-bg2) !important;
+  background-image: none !important;
+  color: var(--at-text) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body :is(.post__header, .comment__header, .rating__header) :is(time, .post__date, .comment__date) {
+  color: var(--at-text2) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body .bbcode-rendered.bbcode-rendered blockquote,
+html body .bbcode-rendered.bbcode-rendered :is(pre, code) {
+  background-color: var(--at-bg3) !important;
+  color: var(--at-text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border-color: var(--at-border) !important;
+}
+/* Ordinary BBCode hyperlinks: readable and visibly distinct from body text.
+   Exclude explicitly styled links and user-rank / toolbar controls. */
+html body :is(.post__content, .comment__content, .bbcode-rendered) a[href]:not([style]):not([class]) {
+  color: var(--at-accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html body :is(.post__content, .comment__content, .bbcode-rendered) a[href]:not([style]):not([class]):hover {
+  color: var(--at-accent2) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+/* A nested paragraph or span should not inherit the old fixed text-fill
+   color when a link or explicitly colored BBCode is present. */
+html body :is(.post__content, .comment__content, .bbcode-rendered) :is(a, a span, a p, a strong, a em, span[style*="color" i], font[color]) {
+  -webkit-text-fill-color: currentColor !important;
+}
