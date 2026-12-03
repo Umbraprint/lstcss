@@ -4431,27 +4431,127 @@ html body .midnight-v12-sprite.quacking{visibility:visible!important;opacity:1!i
 
 /* V14: exactly two closed-to-open gestures, using the original resting frame. */
 
-
-/* DuckPond V14 — light topic-title field contrast fix.
-   Keep the cream input; dark editor and other theme surfaces stay unchanged. */
-html body input:is(#title, #topic-title, [name="title"], [name="topic_title"]),
-html body :is(.page__topic--create, .page__topic--store, .page__topic--edit) input:is([type="text"], .form__text, .form__input):not(.quick-search__input) {
-  background-color: #fffaeb !important;
-  color: #000000 !important;
-  -webkit-text-fill-color: #000000 !important;
-  caret-color: #000000 !important;
-  color-scheme: light;
+/* DuckPond V14.1 — paired, high-contrast interface colors.
+   Galactic base; artwork, sprites, animation timing and layout are unchanged.
+   Light single-line fields / dark editors and menus / opaque gold selection. */
+:root, html, html body {
+  color-scheme: dark;
+  --duck-field-bg: #e8ddc8;
+  --duck-field-fg: #000000;
+  --duck-field-muted: #594b3b;
+  --duck-editor-bg: #2b241b;
+  --duck-editor-fg: #f0e5d1;
+  --duck-editor-muted: #c9b89d;
+  --duck-selection-bg: #efbd54;
+  --duck-selection-fg: #000000;
+  --at-text: #f0e5d1;
+  --at-text2: #d3c3a9;
+  --at-text3: #c2af91;
+  --at-text-dim: #c2af91;
+  --ctp-text: var(--at-text);
+  --ctp-subtext0: var(--at-text2);
+  --ctp-subtext1: var(--at-text2);
+  --ctp-overlay0: var(--at-text3);
+  --ctp-overlay1: var(--at-text3);
+  --ctp-overlay2: var(--at-text2);
 }
-html body input:is(#title, #topic-title, [name="title"], [name="topic_title"])::placeholder,
-html body :is(.page__topic--create, .page__topic--store, .page__topic--edit) input:is([type="text"], .form__text, .form__input):not(.quick-search__input)::placeholder {
-  color: #665844 !important;
-  -webkit-text-fill-color: #665844 !important;
+/* Use the ID alternatives to match the original form rules' specificity.
+   Exclude non-text controls, so checkboxes, buttons, sliders and file pickers
+   retain their existing styles. Never apply black to an entire dropdown. */
+html body :is(input#title, input#topic-title, input#currentChatroom, input#currentChatstatus, input:not([type]), input:is([type="text" i], [type="search" i], [type="email" i], [type="password" i], [type="url" i], [type="tel" i], [type="number" i], [type="date" i], [type="datetime-local" i], [type="time" i], [type="month" i], [type="week" i])) {
+  --duck-control-bg: var(--duck-field-bg);
+  --duck-control-fg: var(--duck-field-fg);
+  --duck-control-muted: var(--duck-field-muted);
+  background-color: var(--duck-control-bg) !important;
+  background-image: none !important;
+  color: var(--duck-control-fg) !important;
+  -webkit-text-fill-color: var(--duck-control-fg) !important;
+  caret-color: var(--duck-control-fg) !important;
+  text-shadow: none !important;
   opacity: 1 !important;
+  color-scheme: light !important;
 }
-/* Give a floating label its own cream backing for contrast over the dark panel. */
+/* Chat and longer editors stay dark; dropdowns are also dark. */
+html body :is(textarea#description, textarea, select#currentChatroom, select#currentChatstatus, select, [contenteditable="true"], [contenteditable="plaintext-only"], .chatV2__composer input:not([type]), .chatV2__composer input:is([type="text" i], [type="search" i]), .vscomp-search-input, .post__tip-input) {
+  --duck-control-bg: var(--duck-editor-bg);
+  --duck-control-fg: var(--duck-editor-fg);
+  --duck-control-muted: var(--duck-editor-muted);
+  background-color: var(--duck-control-bg) !important;
+  background-image: none !important;
+  color: var(--duck-control-fg) !important;
+  -webkit-text-fill-color: var(--duck-control-fg) !important;
+  caret-color: var(--duck-control-fg) !important;
+  text-shadow: none !important;
+  color-scheme: dark !important;
+}
+html body :is(input#title, input#topic-title, input, textarea, select)::placeholder {
+  color: var(--duck-control-muted, var(--duck-field-muted)) !important;
+  -webkit-text-fill-color: var(--duck-control-muted, var(--duck-field-muted)) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body :is(input#title, input#topic-title, input, textarea, select):-webkit-autofill {
+  box-shadow: 0 0 0 1000px var(--duck-control-bg, var(--duck-editor-bg)) inset !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--duck-control-bg, var(--duck-editor-bg)) inset !important;
+  -webkit-text-fill-color: var(--duck-control-fg, var(--duck-editor-fg)) !important;
+  caret-color: var(--duck-control-fg, var(--duck-editor-fg)) !important;
+}
+html body :is(input#title, input#topic-title, input:not([type]), input:is([type="text" i], [type="search" i], [type="email" i], [type="password" i], [type="url" i], [type="tel" i], [type="number" i]), textarea, select, [contenteditable="true"]):focus-visible {
+  outline: 2px solid var(--at-accent) !important;
+  outline-offset: 2px !important;
+}
+/* Floating labels need their own backing to remain legible across field edges. */
+html body .form__group:has(input:not([type]), input:is([type="text" i], [type="search" i], [type="email" i], [type="password" i], [type="url" i], [type="tel" i], [type="number" i], [type="date" i])) .form__label--floating,
 html body .form__group:has(input:is(#title, #topic-title, [name="title"], [name="topic_title"])) .form__label--floating {
-  background-color: #fffaeb !important;
-  color: #382719 !important;
-  -webkit-text-fill-color: #382719 !important;
+  background-color: var(--duck-field-bg) !important;
+  color: var(--duck-field-muted) !important;
+  -webkit-text-fill-color: var(--duck-field-muted) !important;
   padding-inline: 4px;
+}
+html body .form__group:has(textarea, select):not(:has(input:not([type]), input[type="text"])) .form__label--floating {
+  background-color: var(--duck-editor-bg) !important;
+  color: var(--duck-editor-muted) !important;
+  -webkit-text-fill-color: var(--duck-editor-muted) !important;
+}
+/* Quick-search: cream typing field, dark results popup and results. */
+html body .quick-search__inputs {
+  background-color: var(--duck-field-bg) !important;
+  background-image: none !important;
+}
+html body .quick-search__inputs :is(button, .quick-search__selector) {
+  color: var(--duck-field-fg) !important;
+  -webkit-text-fill-color: var(--duck-field-fg) !important;
+  background-color: var(--duck-field-bg) !important;
+}
+html body .quick-search__results, html body .quick-search__result,
+html body article.quick-search__result:nth-child(odd), html body article.quick-search__result:nth-child(even) {
+  background-color: var(--at-bg2) !important;
+  background-image: none !important;
+  color: var(--at-text) !important;
+  -webkit-text-fill-color: var(--at-text) !important;
+}
+html body article.quick-search__result:hover, html body article.quick-search__result:hover .quick-search__result-link, html body .quick-search__result-link:hover {
+  background-color: var(--at-bg3) !important;
+}
+html body .quick-search__results :is(.quick-search__result-link, .quick-search__result-name, .quick-search__result-type, .quick-search__result-year, em) {
+  color: var(--at-text) !important;
+  -webkit-text-fill-color: var(--at-text) !important;
+}
+html body select option, html body select.form__select option {
+  background-color: var(--at-bg2) !important;
+  color: var(--at-text) !important;
+  -webkit-text-fill-color: var(--at-text) !important;
+}
+html body select.form__select option:checked {
+  background-color: var(--at-accent) !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+/* Override the original translucent, !important selection rule. */
+html ::selection, html body ::selection,
+html body :is(input#title, input#topic-title, input, textarea, [contenteditable], [contenteditable] *)::selection {
+  background-color: var(--duck-selection-bg, #efbd54) !important;
+  color: var(--duck-selection-fg, #000) !important;
+  -webkit-text-fill-color: var(--duck-selection-fg, #000) !important;
+  text-shadow: none !important;
 }
